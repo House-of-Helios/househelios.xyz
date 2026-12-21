@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall and search · Deep Thought docs · House of Helios</title>
+<meta name="description" content="Deep Thought docs: Recall and search.">
+<meta property="og:image" content="https://househelios.xyz/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,700,0,1&display=swap">
+<link rel="stylesheet" href="../docs.css">
+<script>(function(){var r=document.documentElement;try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')r.dataset.theme=t;}catch(e){}r.classList.toggle('is-dark',r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches);})();</script>
+</head>
+<body style="--accent:#cb4142;--dark:#9f353b">
+<header class="top">
+  <nav class="crumbs" aria-label="Where you are">
+    <a class="home" href="../"><img src="../../rooms/helios.png" alt="" width="28" height="28">House of Helios docs</a>
+    <span class="sep" aria-hidden="true">›</span>
+    <a class="room" href="./"><img src="../../rooms/deepthought.png" alt="" width="28" height="28">Deep Thought</a>
+  </nav>
+  
+</header>
+<div class="wrap">
+  <nav class="pages" aria-label="Deep Thought docs pages">
+    <details open><summary>Pages</summary><ol>
+<li><a href="01-overview.html">What Deep Thought is</a></li>
+<li><a href="02-setup.html">Install and setup</a></li>
+<li><a href="03-vault.html">The vault</a></li>
+<li><a href="04-healer.html">The healer</a></li>
+<li><a href="05-recall.html" aria-current="page">Recall and search</a></li>
+<li><a href="06-updates.html">Updates and thanks</a></li>
+    </ol></details>
+  </nav>
+  <main>
+<h1 id="recall-and-search">Recall and search</h1>
+<p>A note is only worth writing if the next session reads it. Deep Thought hands it over in two ways.</p>
+<p><img alt="What a session is handed at start" src="img/diagram-recall.svg" /></p>
+<h2 id="at-the-start-of-every-session">At the start of every session</h2>
+<p>When a session starts in a folder under your projects, Deep Thought tells it:</p>
+<ul>
+<li>where to capture, with this project's folder already named;</li>
+<li>the playbooks that fit this project, then the general ones it has consulted least;</li>
+<li>this project's recent notes (all of them while the project is small);</li>
+<li>the notes that hold across projects;</li>
+<li>a warning, if the healer has not run for three days.</li>
+</ul>
+<h2 id="on-demand">On demand</h2>
+<p>The plugin brings a search server that finds notes by meaning, not by word. Ask Claude what the vault knows about a problem, and it uses <code>search_notes</code>. The server embeds each new or changed note with a small model on your machine (17 MB, downloaded once), every 30 minutes.</p>
+<h2 id="gates">Gates</h2>
+<p>A few notes are gates: a setup fact that the next session would get wrong without it. For those, Claude also writes a one-line pointer in Claude Code's own auto-memory, the one store that loads word for word into the next session.</p>
+<p>Next: <a href="06-updates.html">Updates and thanks</a>.</p>
+    <footer class="turn"><a class="prev" href="04-healer.html">‹ The healer</a><a class="next" href="06-updates.html">Updates and thanks ›</a></footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#at-the-start-of-every-session">At the start of every session</a></li>
+<li><a href="#on-demand">On demand</a></li>
+<li><a href="#gates">Gates</a></li></ul></aside>
+</div>
+<button class="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch light / dark"><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg><svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg></button>
+<script>(function(){var r=document.documentElement,b=document.querySelector('.theme-toggle'),mq=matchMedia('(prefers-color-scheme: dark)');var eff=function(){return r.dataset.theme||(mq.matches?'dark':'light')};var sync=function(){r.classList.toggle('is-dark',eff()==='dark')};sync();b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}sync()});mq.addEventListener('change',function(){if(!r.dataset.theme)sync()});})();</script>
+</body>
+</html>

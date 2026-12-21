@@ -49,7 +49,10 @@ window.Home = (() => {
     house: { mark: 'house', name: 'The House', tag: 'A native Mac HUD for the Claude agents.',
       about: ['It shows the agents, healer loops and Deep Thought vault activity running across House of Helios. Light, native SwiftUI. No web app.'] },
     lighthouse: { mark: 'lighthouse', name: 'The Lighthouse', tag: 'The Discord bots: Sensei, Hermes and Thoth.', about: ['Workbench keeps them running.'] },
-    deepthought: { mark: 'deepthought', name: 'Deep Thought', tag: "Claude's own memory.", about: ['An Obsidian vault, and the healer jobs that tend it.'] },
+    deepthought: { mark: 'deepthought', name: 'Deep Thought', tag: 'A memory for Claude Code that grows while you work.',
+      about: ['Claude forgets every session. Deep Thought gives it a place to remember: an Obsidian vault where each lesson is one note, written the moment it is learned, shaped while you sleep, and handed back to the next session before it builds.',
+        'A Claude Code plugin. Setup is a short conversation, and the notes stay plain markdown on your disk. Free, under GPL-3.0.'],
+      docs: 'docs/deep-thought/', links: [['🐙 github', 'https://github.com/House-of-Helios/deep-thought']] },
     emissaries: { mark: 'emissaries', name: 'Emissaries', tag: 'The view from the hill.', about: ['Where every room stands, drawn for Helios.'] },
   };
   // 📜 About: opened from the House's round mark, on the same banner (netware's, re-dyed in the sun's amber). Words from

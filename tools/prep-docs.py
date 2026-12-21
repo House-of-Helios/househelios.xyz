@@ -24,8 +24,9 @@ ROOMS = {
     'xmrange': ('XMRange', 'XMRange', '#39ad7d', '#008344', 'https://github.com/House-of-Helios/xmrange/releases/latest/download/XMRange.dmg'),
     'bookkeeper': ('Bookkeeper', 'Bookkeeper', '#39ad7d', '#008344', 'https://github.com/House-of-Helios/bookkeeper/releases/latest/download/Bookkeeper.dmg'),
     'archivist': ('Archivist', 'Archivist', '#39ad7d', '#008344', 'https://github.com/House-of-Helios/archivist/releases/latest/download/Archivist.dmg'),
+    'deep-thought': ('Deep Thought', 'Deep Thought', '#cb4142', '#9f353b', None),
 }
-MARKS = {'xmrange': 'xmrange', 'bookkeeper': 'bookeeper', 'archivist': 'archivist'}   # site/rooms/<mark>.png
+MARKS = {'xmrange': 'xmrange', 'bookkeeper': 'bookeeper', 'archivist': 'archivist', 'deep-thought': 'deepthought'}   # site/rooms/<mark>.png
 
 
 def slug(t):
@@ -61,7 +62,7 @@ def build(room):
         body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
         # Screenshots sit in a little Mac window (red, yellow, green lights) and open full size on click; small
         # pieces of the app (a pill, a badge) and pictures that are already a whole macOS window stay bare.
-        bare = ('pill', 'about-this-mac', 'open-anyway', 'privacy-map', 'trial-math', 'trial-flow', 'report-compare', 'icon')   # diagrams and app icons are not windows
+        bare = ('pill', 'about-this-mac', 'open-anyway', 'privacy-map', 'trial-math', 'trial-flow', 'report-compare', 'icon', 'diagram')   # diagrams and app icons are not windows
         body = re.sub(r'<img ([^>]*?)src="(img/[^"]+)"([^>]*)>', lambda m: m.group(0) if any(b in m.group(2) for b in bare) else f'<a class="shot" href="{m.group(2)}" target="_blank" rel="noopener"><span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span><img {m.group(1)}src="{m.group(2)}"{m.group(3)}></a>', body)   # the room's notes to itself (where a screenshot will go)
         heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body)
         nav = '\n'.join(f'<li><a href="{f}"{" aria-current=\"page\"" if f == file else ""}>{html.escape(t)}</a></li>' for _, t, f in meta)
@@ -113,7 +114,7 @@ def build(room):
     print(f'{room}: {len(meta)} pages → site/docs/{room}/')
 
 
-TAGS = {'xmrange': "Mines Monero on your Mac's CPU for the most hashes per watt, fully local.", 'bookkeeper': 'Local-first accounting.', 'archivist': 'Backs up any drive or folders to any other drive, every file written whole.'}
+TAGS = {'xmrange': "Mines Monero on your Mac's CPU for the most hashes per watt, fully local.", 'bookkeeper': 'Local-first accounting.', 'archivist': 'Backs up any drive or folders to any other drive, every file written whole.', 'deep-thought': 'A memory for Claude Code that grows while you work.'}
 
 
 def index():
