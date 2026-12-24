@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 
 REPO="House-of-Helios/househelios.xyz"
 # Working notes, retired code, the raw art (site/ holds the published copies), the agent's instructions.
-PRIVATE=(_Plans _Research _Workflows _Archive _Past _Assets _Screenshots CLAUDE.md)
+PRIVATE=(_Plans _Research _Workflows _Archive _Past _Assets _Screenshots CLAUDE.md tools/tweet.py)
 
 [ -z "$(git status --porcelain)" ] || { echo "❌ uncommitted changes — commit first"; exit 1; }
 git remote get-url origin >/dev/null 2>&1 || git remote add origin "https://github.com/$REPO.git"
